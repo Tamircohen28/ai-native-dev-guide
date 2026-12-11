@@ -24,6 +24,7 @@ PDF edition (`make pdf`, `scripts/pdf/`).
 | `book/assets/_src/` | The scripts that generate those figures |
 | `scripts/` | Checks: `check-book.py` and the `check-*.sh` scripts |
 | `scripts/pdf/` | The PDF build: `build.mjs`, `book.css`, `metadata.py` |
+| `site/` | Static pages the Book PDF workflow copies into the GitHub Pages site: `videos.html`, the chapter video player |
 | `docs/` | Docs about the repo itself, not book content |
 | `docs/agent-guidelines/` | Detail this file links to |
 | `core/capabilities/platforms.json` | Which coding agents this repo targets and what each can do |

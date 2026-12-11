@@ -1,0 +1,228 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>AI-Native Development: chapter videos</title>
+  <!--
+    The chapter video player on the book's GitHub Pages site. Hand-maintained, no build step:
+    the Book PDF workflow copies this file into the site as videos.html.
+    The MP4s are assets of the videos-v1 GitHub release. GitHub serves a release asset as a
+    download, but an HTML5 <video> element ignores that and streams it, with seeking.
+    To add or replace a video: upload it to the release as NN-<chapter-slug>--explainer.mp4
+    or NN-<chapter-slug>--short.mp4, then set its running length in PARTS below.
+  -->
+  <style>
+    :root { --ink: #1b2430; --muted: #5b6573; --accent: #09736a; --line: #e3e6ea; --soft: #f4f6f7; }
+    * { box-sizing: border-box; }
+    [hidden] { display: none !important; }
+    body { font-family: system-ui, sans-serif; max-width: 56rem; margin: 2rem auto 4rem; padding: 0 1rem; line-height: 1.5; color: var(--ink); background: #fff; }
+    a { color: var(--accent); }
+    h1 { margin-bottom: 0.25rem; }
+    .lede { margin-top: 0; color: var(--muted); }
+    .stage { padding: 0.75rem 0; border-bottom: 1px solid var(--line); scroll-margin-top: 0.5rem; }
+    video { display: block; width: 100%; max-height: 70vh; background: #000; border-radius: 6px; }
+    .placeholder { display: grid; place-items: center; aspect-ratio: 16 / 9; max-height: 70vh; width: 100%; background: var(--soft); border-radius: 6px; color: var(--muted); }
+    .now { display: flex; flex-wrap: wrap; gap: 0.25rem 1rem; align-items: baseline; justify-content: space-between; margin-top: 0.5rem; }
+    .now strong { font-size: 1.05rem; }
+    .now .links { display: flex; gap: 1rem; flex-wrap: wrap; font-size: 0.95rem; }
+    .nav { font: inherit; font-size: 0.95rem; color: var(--accent); background: none; border: 0; padding: 0; cursor: pointer; text-decoration: underline; }
+    .nav:disabled { color: var(--muted); cursor: default; text-decoration: none; }
+    h2 { font-size: 1.1rem; margin: 2rem 0 0.5rem; }
+    ol { list-style: none; margin: 0; padding: 0; }
+    li { display: grid; grid-template-columns: 2.25rem 1fr auto; gap: 0.75rem; align-items: center; padding: 0.5rem 0.25rem; border-top: 1px solid var(--line); }
+    li .num { color: var(--muted); font-variant-numeric: tabular-nums; text-align: right; }
+    li .sub { display: block; color: var(--muted); font-size: 0.85rem; }
+    li .play { display: flex; gap: 0.5rem; }
+    li button { font: inherit; font-size: 0.85rem; padding: 0.25rem 0.6rem; border: 1px solid var(--accent); border-radius: 999px; background: #fff; color: var(--accent); cursor: pointer; white-space: nowrap; font-variant-numeric: tabular-nums; }
+    li button:hover, li button[aria-pressed="true"] { background: var(--accent); color: #fff; }
+    li .none { font-size: 0.85rem; color: var(--muted); padding: 0.25rem 0.6rem; }
+    footer { margin-top: 3rem; color: var(--muted); font-size: 0.9rem; }
+    @media (max-width: 34rem) { li { grid-template-columns: 1.75rem 1fr; } li .play { grid-column: 2; } }
+  </style>
+</head>
+<body>
+  <h1>Chapter videos</h1>
+  <p class="lede">AI-Native Development: Zero to Hero. Each chapter has a video explainer and a vertical short. Pick one to play it here.
+    <a href="./">The PDF</a> · <a href="https://github.com/Tamircohen28/ai-native-dev-guide">The book on GitHub</a></p>
+
+  <section class="stage" aria-label="Player">
+    <div class="placeholder" id="placeholder">Choose a video below.</div>
+    <video id="player" controls playsinline preload="metadata" hidden></video>
+    <div class="now">
+      <strong id="now-title" aria-live="polite"></strong>
+      <span class="links">
+        <button class="nav" id="prev" type="button" disabled>← Previous</button>
+        <button class="nav" id="next" type="button" disabled>Next →</button>
+        <a id="read" hidden>Read the chapter</a>
+        <a id="download" hidden>Download MP4</a>
+      </span>
+    </div>
+  </section>
+
+  <main id="list"></main>
+
+  <footer>Videos are hosted as assets of the <a href="https://github.com/Tamircohen28/ai-native-dev-guide/releases/tag/videos-v1">videos-v1 release</a>. Licensed under <a href="https://creativecommons.org/licenses/by-nc-sa/4.0/">CC BY-NC-SA 4.0</a>.</footer>
+
+  <script>
+    const RELEASE = "https://github.com/Tamircohen28/ai-native-dev-guide/releases/download/videos-v1/";
+    const BOOK = "https://github.com/Tamircohen28/ai-native-dev-guide/blob/main/book/";
+    // One row per chapter: [number, title, slug, explainer length, short length, short title].
+    // A null length means that video does not exist yet.
+    const PARTS = [
+      ["Part I — Foundations", [
+        [1, "What AI-native development is", "01-what-is-ai-native-development", "7:02", "1:10", "How AI-Native Development Works"],
+        [2, "LLMs, tokens and the context window", "02-llms-tokens-and-the-context-window", "10:01", "1:17", "Why AIs Fail at Long Documents"],
+        [3, "The agentic loop and tool use", "03-the-agentic-loop-and-tool-use", "7:21", "1:01", "How AI Agents Actually Use Tools"],
+        [4, "Prompt caching, compaction and cost", "04-prompt-caching-compaction-and-cost", "10:29", "1:18", "How Prompt Caching Slashes AI Costs"],
+        [5, "Inside the harness: architecture and what happens under the hood", "05-inside-the-harness", "7:51", "0:54", "How the Agentic Harness Controls AI"]
+      ]],
+      ["Part II — Claude Code core", [
+        [6, "Install and first session", "06-install-and-first-session", "6:21", "1:11", "How Claude Code Automates Development"],
+        [7, "CLI, slash commands and shortcuts", "07-cli-slash-commands-and-shortcuts", "6:36", "1:14", "How Claude Code Routes Your Inputs"],
+        [8, "CLAUDE.md and memory", "08-claude-md-and-memory", "6:36", "1:12", "How CLAUDE.md Actually Works"],
+        [9, "Settings and permissions", "09-settings-and-permissions", "7:47", "1:12", "How Claude Code Merges Settings"],
+        [10, "Plan mode, checkpoints and context management", "10-plan-mode-checkpoints-and-context-management", "7:43", "1:19", null]
+      ]],
+      ["Part III — Extending the harness", [
+        [11, "The extension model: what each piece is and how to choose", "11-the-extension-model", "9:14", "1:11", null],
+        [12, "MCP: how the protocol works", "12-mcp-how-it-works", "6:59", "1:20", "How the Model Context Protocol Connects AI"],
+        [13, "MCP in practice: using and building servers", "13-mcp-in-practice", "8:47", "1:06", "How MCP Tool Pipelines Work"],
+        [14, "Subagents", "14-subagents", "9:14", "1:11", "How Claude Code Delegates Tasks"],
+        [15, "Skills", "15-skills", "7:12", "1:06", "How Claude Skills Save Token Costs"],
+        [16, "Hooks", "16-hooks", "7:55", "1:11", "How Hooks Block Dangerous AI Commands"],
+        [17, "Plugins and marketplaces", "17-plugins-and-marketplaces", "7:56", "1:10", "How to Build Custom Claude Plugins"],
+        [18, "Output styles, status line and keybindings", "18-output-styles-statusline-keybindings", "8:41", "1:10", "How Custom Output Styles Reprogram Claude Code"],
+        [19, "Guide: write a subagent", "19-guide-write-a-subagent", "7:58", "1:09", "How Read-Only Subagents Work"],
+        [20, "Guide: write a skill", "20-guide-write-a-skill", "6:56", "1:05", "How Claude Skills Save Context"],
+        [21, "Guide: build and ship a plugin", "21-guide-build-and-ship-a-plugin", "7:08", "1:15", "How to Build and Ship Claude Plugins"]
+      ]],
+      ["Part IV — Workflows", [
+        [22, "Explore, plan, implement, verify", "22-explore-plan-implement-verify", null, "1:05", "The AI 2-Strike Rule"],
+        [23, "Testing and verification loops", "23-testing-and-verification-loops", "8:41", "1:08", "How AI Agents Fake Test Results"],
+        [24, "Git, pull requests and code review", "24-git-prs-and-code-review", "9:07", "1:18", "How to Control AI Coding Agents in Git"],
+        [25, "Parallel work: worktrees and background tasks", "25-parallel-work-worktrees-and-background-tasks", "7:25", "1:10", "How Git Worktrees Isolate Code"],
+        [26, "Multi-agent orchestration", "26-multi-agent-orchestration", "8:15", "1:23", "Rules for Multi-Agent AI Orchestration"],
+        [27, "Headless mode, CI and the Agent SDK", "27-headless-ci-and-the-agent-sdk", "8:06", "1:27", "Mastering Claude Code Headless Mode"],
+        [28, "One repo, many agents: AGENTS.md and cross-tool setups", "28-cross-tool-agents-md-cursor-codex-gemini", "7:58", "1:20", "How to Sync Multiple AI Coding Agents"]
+      ]],
+      ["Part V — Production concerns", [
+        [29, "Security and guardrails", "29-security-and-guardrails", "8:36", "1:25", "How to Stop AI Agents from Wiping Your Repo"],
+        [30, "Cost, usage and observability", "30-cost-usage-and-observability", "9:08", "1:04", "How Prompt Caching Controls AI Costs"],
+        [31, "Repo standards and team adoption", "31-repo-standards-and-team-adoption", "8:01", "1:15", "How to Make Your Codebase AI-Ready"]
+      ]],
+      ["Part VI — Field guide", [
+        [32, "Troubleshooting: common problems and fixes", "32-troubleshooting-common-problems", "7:33", "1:22", "How AI Coding Agents Actually Fail"],
+        [33, "Case studies from real work", "33-case-studies-from-real-work", "7:51", "1:22", "How Autonomous AI Agents Actually Fail"],
+        [34, "Prompt cookbook and anti-patterns", "34-prompt-cookbook-and-anti-patterns", "6:33", "0:54", "How Constraint Lines Guide AI Agents"]
+      ]]
+    ];
+
+    const player = document.getElementById("player");
+    const placeholder = document.getElementById("placeholder");
+    const nowTitle = document.getElementById("now-title");
+    const read = document.getElementById("read");
+    const download = document.getElementById("download");
+    const prev = document.getElementById("prev");
+    const next = document.getElementById("next");
+
+    // Every playable video in reading order: chapter by chapter, explainer before short.
+    const videos = [];
+    const list = document.getElementById("list");
+    for (const [part, chapters] of PARTS) {
+      const h2 = document.createElement("h2");
+      h2.textContent = part;
+      const ol = document.createElement("ol");
+      for (const [n, title, slug, explainer, short, shortTitle] of chapters) {
+        const li = document.createElement("li");
+        li.innerHTML = `<span class="num">${n}</span><span><a></a><span class="sub"></span></span><span class="play"></span>`;
+        const link = li.querySelector("a");
+        link.href = BOOK + slug + ".md";
+        link.textContent = title;
+        if (shortTitle) li.querySelector(".sub").textContent = "Short: " + shortTitle;
+        const play = li.querySelector(".play");
+        for (const [kind, length] of [["explainer", explainer], ["short", short]]) {
+          if (!length) {
+            const none = document.createElement("span");
+            none.className = "none";
+            none.textContent = kind === "explainer" ? "No explainer" : "No short";
+            play.append(none);
+            continue;
+          }
+          const v = { id: `${String(n).padStart(2, "0")}-${kind}`, n, title, slug, kind, length, file: `${slug}--${kind}.mp4` };
+          const b = document.createElement("button");
+          b.type = "button";
+          b.textContent = `${kind === "explainer" ? "Explainer" : "Short"} ${length}`;
+          b.setAttribute("aria-pressed", "false");
+          b.setAttribute("aria-label", `Play the chapter ${n} ${kind}, ${length}`);
+          b.addEventListener("click", () => select(v, true));
+          v.button = b;
+          videos.push(v);
+          play.append(b);
+        }
+        ol.append(li);
+      }
+      list.append(h2, ol);
+    }
+
+    let current = null;
+    let resumeAt = 0;
+    let retried = false;
+
+    // Load through <source type="video/mp4">, not player.src. GitHub serves release assets as
+    // application/octet-stream with nosniff: Chrome plays that either way, but Safari (and so
+    // every browser on iOS) refuses it unless the page declares the type.
+    function load(url) {
+      const source = document.createElement("source");
+      source.src = url;
+      source.type = "video/mp4";
+      player.replaceChildren(source);
+      player.load();
+    }
+
+    function select(v, autoplay) {
+      if (current) current.button.setAttribute("aria-pressed", "false");
+      current = v;
+      v.button.setAttribute("aria-pressed", "true");
+      retried = false;
+      resumeAt = 0;
+      load(RELEASE + v.file);
+      player.hidden = false;
+      placeholder.hidden = true;
+      nowTitle.textContent = `${v.n} · ${v.title} (${v.kind}, ${v.length})`;
+      read.href = BOOK + v.slug + ".md";
+      download.href = RELEASE + v.file;
+      read.hidden = download.hidden = false;
+      const i = videos.indexOf(v);
+      prev.disabled = i === 0;
+      next.disabled = i === videos.length - 1;
+      history.replaceState(null, "", "#" + v.id);
+      document.title = `${v.n} · ${v.title} (${v.kind}): chapter videos`;
+      if (autoplay) {
+        document.querySelector(".stage").scrollIntoView({ behavior: "smooth", block: "start" });
+        player.play().catch(() => {});
+      }
+    }
+
+    prev.addEventListener("click", () => select(videos[videos.indexOf(current) - 1], true));
+    next.addEventListener("click", () => select(videos[videos.indexOf(current) + 1], true));
+
+    // GitHub redirects each release download to a signed URL that expires after about an hour.
+    // A long pause can outlive it, and the next seek or buffer then fails: reload once from
+    // the stable release URL and carry on from the same point. A failing <source> fires its
+    // error on the source element, and that event does not bubble: listen in the capture phase.
+    // Reloading resets the clock to 0 before the error arrives, so keep only real positions.
+    player.addEventListener("timeupdate", () => { if (player.currentTime > 0) resumeAt = player.currentTime; });
+    player.addEventListener("error", () => {
+      if (!current || retried) return;
+      retried = true;
+      const at = resumeAt;
+      load(RELEASE + current.file);
+      player.addEventListener("loadedmetadata", () => { player.currentTime = at; player.play().catch(() => {}); }, { once: true });
+    }, true);
+
+    const fromHash = videos.find((v) => "#" + v.id === location.hash);
+    if (fromHash) select(fromHash, false);
+  </script>
+</body>
+</html>
