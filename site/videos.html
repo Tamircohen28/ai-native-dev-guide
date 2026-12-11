@@ -168,6 +168,7 @@
     let current = null;
     let resumeAt = 0;
     let retried = false;
+    let pendingResume = null;
 
     // Load through <source type="video/mp4">, not player.src. GitHub serves release assets as
     // application/octet-stream with nosniff: Chrome plays that either way, but Safari (and so
@@ -186,6 +187,8 @@
       v.button.setAttribute("aria-pressed", "true");
       retried = false;
       resumeAt = 0;
+      if (pendingResume) pendingResume.abort();
+      pendingResume = null;
       load(RELEASE + v.file);
       player.hidden = false;
       placeholder.hidden = true;
@@ -218,7 +221,9 @@
       retried = true;
       const at = resumeAt;
       load(RELEASE + current.file);
-      player.addEventListener("loadedmetadata", () => { player.currentTime = at; player.play().catch(() => {}); }, { once: true });
+      // select() aborts this, so a seek meant for the reloaded video never lands on the next one.
+      pendingResume = new AbortController();
+      player.addEventListener("loadedmetadata", () => { player.currentTime = at; player.play().catch(() => {}); }, { once: true, signal: pendingResume.signal });
     }, true);
 
     const fromHash = videos.find((v) => "#" + v.id === location.hash);
