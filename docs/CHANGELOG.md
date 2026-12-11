@@ -6,6 +6,7 @@ All notable changes to this repository are recorded here. The format follows [Ke
 
 ### Added
 
+- Chapter videos: 67 MP4s, a 16:9 explainer for every chapter except 22 and a vertical short for all 34, attached to the `videos-v1` GitHub release instead of committed. The root README lists them per chapter with running lengths under "Chapter videos", and the book's contents page points there.
 - NotebookLM packages: `make notebookLM` now builds the PDF first and splits it into `notebookLM/pdf-split/`, one folder per part with the part's title page and one PDF per chapter, plus `00-front-matter/` (`scripts/notebooklm/split_pdf.py`). The structure is read from the PDF's outline; the run fails unless the files, joined in order, match the book page for page.
 - NotebookLM packages: `make notebookLM` (alias `make notebooklm`) writes `notebookLM/`, one folder per section of the book with the sources for one NotebookLM notebook and Video Overview: a generated video outline, the cleaned chapters, a visual-references PDF and PNG figures and diagrams (`scripts/notebooklm/`). The folder is a git-ignored build output.
 - PDF edition: the five appendices are no longer printed (about 50 pages fewer); the contents lists them as links to their files on GitHub, and links to an appendix open it there. External links in each chapter carry numbered citation markers that match a numbered Sources reference list, and the table of contents and body links are styled as links.
