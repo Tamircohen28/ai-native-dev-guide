@@ -345,7 +345,11 @@ export function globToRegExp(glob) {
       i = end;
     } else out += reEscape(c);
   }
-  return new RegExp(`^${out}$`);
+  try {
+    return new RegExp(`^${out}$`);
+  } catch {
+    return new RegExp(`^${[...glob].map(reEscape).join("")}$`); // a bad range such as [z-a] is plain text
+  }
 }
 
 // --- Shell --------------------------------------------------------------------------
@@ -423,7 +427,13 @@ export class Shell {
       } else if (e instanceof RangeError) {
         io.chunks.push("bash: too much recursion\n");
         this.status = 2;
-      } else throw e;
+      } else {
+        // A bug in a simulated command. Report it like any failure: an agent's tool call must
+        // always get a result, or the API refuses the rest of its conversation.
+        console.error(e);
+        io.chunks.push(`bash: this machine cannot run that: ${e.message}\n`);
+        this.status = 2;
+      }
     }
     return { out: io.chunks.join(""), code: this.status, exit: Boolean(io.exit) };
   }

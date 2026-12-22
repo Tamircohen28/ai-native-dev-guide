@@ -89,6 +89,7 @@ const CASES = [
   ["diff a.txt <(echo)", "bash: syntax error near unexpected token `('\n", 2],
   ["cat d", "cat: d: Is a directory\n", 1],
   ["constructor", "bash: constructor: command not found\n", 127],
+  ["echo [z-a]*; case b in [z-a]) echo no;; *) echo yes;; esac", "[z-a]*\nyes\n"],
 ];
 
 for (const [line, out, code = 0] of CASES) {
@@ -98,6 +99,15 @@ for (const [line, out, code = 0] of CASES) {
     assert.equal(r.code, code);
   });
 }
+
+test("a bug in a command is reported, not thrown", (t) => {
+  t.mock.method(console, "error", () => {});
+  const sh = machine();
+  const { out, code } = sh.run("awk 'BEGIN { x = substr(\"a\") }'");
+  assert.match(out, /^bash: this machine cannot run that: /);
+  assert.equal(code, 2);
+  assert.equal(sh.run("echo still here").out, "still here\n");
+});
 
 test("tab completion", () => {
   const sh = machine();

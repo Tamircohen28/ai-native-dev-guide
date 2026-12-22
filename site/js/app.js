@@ -19,7 +19,13 @@ let current = null;
 function route(e) {
   // The old address, not the last one routed: the reels update theirs as they scroll.
   if (current && e) last[VIEW[current] ?? current] = new URL(e.oldURL).hash;
-  const [raw, ...args] = decodeURIComponent(location.hash.slice(1)).split("/");
+  let hash = location.hash.slice(1);
+  try {
+    hash = decodeURIComponent(hash);
+  } catch {
+    /* a mangled link, such as one cut off after a "%": it falls through to Home */
+  }
+  const [raw, ...args] = hash.split("/");
   const name = Object.hasOwn(TABS, raw) ? raw : "home";
   const view = VIEW[name] ?? name;
   if (current && TABS[current] !== TABS[name]) TABS[current].leave?.();
