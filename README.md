@@ -13,7 +13,7 @@
 
 A field guide to building software *with* coding agents rather than next to them. The book starts from what a token is and ends with unattended agents running behind gates in CI, using Claude Code as the worked example and showing how the same ideas carry to other agentic tools. It explains how the machinery works, shows configuration that holds up in daily use, and gives as much room to what went wrong as to what went right.
 
-**[Start reading: the book's cover and contents page](book/README.md)** · **[Read the PDF online](https://tamircohen28.github.io/ai-native-dev-guide/ai-native-development.pdf)** · **[Download the PDF](https://tamircohen28.github.io/ai-native-dev-guide/)**, rebuilt from `main` on every push · **[Watch the chapter videos](https://tamircohen28.github.io/ai-native-dev-guide/videos.html)**
+**[Open the learning site](https://tamircohen28.github.io/ai-native-dev-guide/)**: read, watch, search and play · **[Start reading: the book's cover and contents page](book/README.md)** · **[Read the PDF online](https://tamircohen28.github.io/ai-native-dev-guide/ai-native-development.pdf)** · **[Download the PDF](https://tamircohen28.github.io/ai-native-dev-guide/AI-Native%20Development.pdf)**, rebuilt from `main` on every push · **[Watch the chapter videos](https://tamircohen28.github.io/ai-native-dev-guide/videos.html)**
 
 ## What is in the book
 
@@ -21,6 +21,7 @@ A field guide to building software *with* coding agents rather than next to them
 - **One fixed chapter shape**: a mental model with a diagram, the mechanics with examples you can copy, a "From the field" section, a symptom-cause-fix table, a checklist, exercises and sources.
 - **Two kinds of evidence, kept apart**: dated official documentation, and one developer's field data from about four weeks of real sessions. Field numbers are labelled as one person's numbers, never as benchmarks.
 - **68 videos**: for each of the 34 chapters, a 16:9 explainer (about 6 to 10 minutes) and a vertical short (under 90 seconds). See [Chapter videos](#chapter-videos).
+- **[A learning site](https://tamircohen28.github.io/ai-native-dev-guide/)** shaped like a phone app: the chapters, a feed of the shorts with likes and comments, the PDF with search, and 12 capture-the-flag machines in the browser with a leaderboard and duels. See [Learning site](docs/engineering/architecture/learning-site.md).
 - **Five appendices**: a cheat sheet, a glossary, copy-ready templates, the full bibliography, and a level-by-level learning path with a 30-day plan and capstone projects.
 - **62 Mermaid diagrams and 17 SVG figures**: diagrams render inline on GitHub; the charts are static SVG files built from the field data.
 - **A checker that gates every change**: `scripts/check-book.py` verifies chapter length, code fences, local links, images and Mermaid rendering before anything merges.
@@ -84,8 +85,8 @@ Each chapter has a 16:9 explainer and a vertical short. The files are attached t
 
 - **To read:** a Markdown viewer that renders Mermaid diagrams. GitHub does; so do VS Code with a Mermaid extension and Obsidian.
 - **To follow the exercises:** a terminal, git, and basic comfort with one programming language. No machine-learning background is assumed.
-- **To build the PDF yourself (optional):** Node.js 22.12 or later and Python 3 with `pypdf`, then `make pdf`. See the [command reference](docs/user/reference/commands.md#scriptspdfbuildmjs).
-- **To make NotebookLM video packages (optional):** Node.js 22.12 or later, then `make notebookLM`. It writes one folder per section of the book to `notebookLM/` (not committed), each holding the sources for one NotebookLM notebook and Video Overview. See the [command reference](docs/user/reference/commands.md#notebooklm-packages).
+- **To build the PDF yourself (optional):** Node.js 22.13 or later and Python 3 with `pypdf`, then `make pdf`. See the [command reference](docs/user/reference/commands.md#scriptspdfbuildmjs).
+- **To make NotebookLM video packages (optional):** Node.js 22.13 or later, then `make notebookLM`. It writes one folder per section of the book to `notebookLM/` (not committed), each holding the sources for one NotebookLM notebook and Video Overview. See the [command reference](docs/user/reference/commands.md#notebooklm-packages).
 - **To validate changes (optional):** Python 3 for `scripts/check-book.py`, and the Mermaid CLI (`mmdc`, from the npm package `@mermaid-js/mermaid-cli`) so `make check-book` can render every diagram.
 
 ## Quick Start

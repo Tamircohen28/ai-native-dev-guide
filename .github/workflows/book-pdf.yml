@@ -1,10 +1,10 @@
 name: Book PDF
 
-# Builds the whole book as one PDF (make pdf).
+# Builds the whole book as one PDF (make pdf) and the learning site around it (make site).
 #   push to main / manual run: build, upload as an artifact, deploy to GitHub Pages,
-#     so https://tamircohen28.github.io/ai-native-dev-guide/ always serves the latest PDF.
-#   pull request touching the book or the PDF tooling: build and upload only, so the PR
-#     proves the PDF still builds. Nothing is deployed from a PR.
+#     so https://tamircohen28.github.io/ai-native-dev-guide/ always serves the latest book.
+#   pull request touching the book, the site or their tooling: build and upload the PDF
+#     only, so the PR proves both still build. Nothing is deployed from a PR.
 on:
   push:
     branches: [main]
@@ -12,6 +12,8 @@ on:
     paths:
       - "book/**"
       - "scripts/pdf/**"
+      - "scripts/site/**"
+      - "site/**"
       - "package.json"
       - "package-lock.json"
       - "requirements-pdf.txt"
@@ -70,44 +72,18 @@ jobs:
           if-no-files-found: error
           retention-days: 30
 
-      - name: Assemble the Pages site
-        if: github.event_name != 'pull_request' && github.ref == 'refs/heads/main'
+      # What GitHub Pages serves: the learning site around the PDF just built (dist/site).
+      # It runs on pull requests too, so a PR proves the site still builds.
+      - name: Test and build the learning site
         run: |
-          mkdir -p _site
-          cp "dist/AI-Native Development.pdf" "_site/AI-Native Development.pdf"
-          # A space-free alias for links that do not survive %20.
-          cp "dist/AI-Native Development.pdf" _site/ai-native-development.pdf
-          # The chapter video player: a static page that streams the videos-v1 release assets.
-          cp site/videos.html _site/videos.html
-          short="${BOOK_COMMIT:0:7}"
-          cat > _site/index.html <<EOF
-          <!doctype html>
-          <html lang="en">
-          <head>
-            <meta charset="utf-8">
-            <meta name="viewport" content="width=device-width, initial-scale=1">
-            <title>AI-Native Development (PDF)</title>
-            <style>
-              body { font-family: system-ui, sans-serif; max-width: 40rem; margin: 3rem auto; padding: 0 1rem; line-height: 1.5; color: #1b2430; background: #fff; }
-              a { color: #09736a; }
-              code { font-size: 0.9em; }
-            </style>
-          </head>
-          <body>
-            <h1>AI-Native Development</h1>
-            <p>Zero to Hero: a field guide to building software with coding agents. By Tamir Cohen.</p>
-            <p><a href="ai-native-development.pdf"><strong>Read the PDF online</strong></a> · <a href="AI-Native%20Development.pdf" download="AI-Native Development.pdf"><strong>Download the PDF</strong></a> (latest build of <code>main</code>, commit <code>${short}</code>).</p>
-            <p><a href="videos.html"><strong>Watch the chapter videos</strong></a>: an explainer and a short for each chapter.</p>
-            <p>Read it as Markdown in the <a href="https://github.com/Tamircohen28/ai-native-dev-guide">repository</a>. Licensed under <a href="https://creativecommons.org/licenses/by-nc-sa/4.0/">CC BY-NC-SA 4.0</a>.</p>
-          </body>
-          </html>
-          EOF
+          make test-site
+          node scripts/site/build.mjs
 
       - name: Upload the Pages site
         if: github.event_name != 'pull_request' && github.ref == 'refs/heads/main'
         uses: actions/upload-pages-artifact@fc324d3547104276b827a68afc52ff2a11cc49c9 # v5.0.0
         with:
-          path: _site
+          path: dist/site
 
   deploy:
     needs: build

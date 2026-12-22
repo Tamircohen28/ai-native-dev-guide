@@ -25,6 +25,7 @@ Documentation for the repository around the book. The book itself is in [`../boo
 | Page | Purpose |
 |------|---------|
 | [Architecture overview](engineering/architecture/overview.md) | Repository components and the authoring pipeline |
+| [Learning site](engineering/architecture/learning-site.md) | The GitHub Pages app: how it is built, its backend, the owner's setup, moderation |
 | [Decisions](engineering/decisions/README.md) | Architecture decision records |
 | [Getting started](engineering/guides/getting-started.md) | A chapter change from branch to pull request |
 | [Build and release](engineering/build-and-release/README.md) | Development workflow, CI, versioning |

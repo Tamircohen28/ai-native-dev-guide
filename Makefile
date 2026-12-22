@@ -3,10 +3,11 @@
 # This repository is a book: Markdown chapters and SVG figures. There is nothing
 # to compile, so the lifecycle targets below do the honest equivalent for a
 # documentation repo and say so when they are no-ops. The one exception is the
-# optional PDF edition (make pdf), whose Node and Python tools are pinned in
-# package.json / package-lock.json and requirements-pdf.txt.
+# optional PDF edition (make pdf) and the learning site built around it (make site),
+# whose Node and Python tools are pinned in package.json / package-lock.json and
+# requirements-pdf.txt.
 
-.PHONY: help install update uninstall build test lint dev clean pdf notebookLM notebooklm \
+.PHONY: help install update uninstall build test lint dev clean pdf site test-site preview-site notebookLM notebooklm \
 	check-book check-book-no-mermaid check-doc-standards check-manifest-declares
 
 help: ## Show this help
@@ -53,6 +54,7 @@ dev: ## Print how to preview the book
 	@echo "  Start at      book/README.md (table of contents)"
 	@echo "  On GitHub     open book/README.md in the repository; Mermaid and SVG render inline"
 	@echo "  In an editor  open book/ and use the Markdown preview (VS Code: Cmd+Shift+V)"
+	@echo "  The site      make preview-site"
 	@echo "  Before a PR   make test && make lint"
 
 clean: ## Remove scratch render output, the built PDF, the NotebookLM packages and interpreter caches
@@ -69,12 +71,27 @@ PDF := dist/AI-Native Development.pdf
 # npm ci runs only when node_modules is missing; it downloads a headless Chrome
 # for puppeteer on first use. pypdf comes from requirements-pdf.txt.
 pdf: ## Build the whole book as one PDF: dist/AI-Native Development.pdf
-	@command -v node >/dev/null 2>&1 || { echo "node is required (Node.js 22.12 or later)"; exit 1; }
+	@command -v node >/dev/null 2>&1 || { echo "node is required (Node.js 22.13 or later)"; exit 1; }
 	@test -d node_modules/puppeteer || npm ci
 	@python3 -c 'import pypdf' 2>/dev/null || { \
 	  echo "pypdf is missing: python3 -m pip install -r requirements-pdf.txt"; exit 1; }
 	node scripts/pdf/build.mjs
 	python3 scripts/pdf/metadata.py --check "$(PDF)"
+
+# --- Learning site -------------------------------------------------------------
+
+# What GitHub Pages serves: site/ plus the chapters as HTML, PDF.js and the PDF.
+site: pdf ## Build the learning site into dist/site
+	node scripts/site/build.mjs
+
+test-site: ## Test the site's simulated machines, challenges and scoring
+	@test -d node_modules/markdown-it || npm ci
+	node --test scripts/site/test.mjs
+
+preview-site: ## Build the site without the PDF and diagrams, and serve it on http://localhost:8000
+	@test -d node_modules/pdfjs-dist || npm ci
+	node scripts/site/build.mjs --fast
+	python3 -m http.server 8000 --bind 127.0.0.1 --directory dist/site
 
 # --- NotebookLM packages ------------------------------------------------------
 
