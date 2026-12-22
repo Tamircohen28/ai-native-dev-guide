@@ -36,7 +36,7 @@ export const CHALLENGES = [
     points: 50,
     tier: 1,
     chapter: 6,
-    brief: "You have a shell on a fresh machine. Someone left a welcome note, but `ls` shows an empty-looking home directory. Find the note.",
+    brief: "You have a shell on a fresh machine. Someone left a welcome note, but `ls` shows an empty-looking home directory. Find the note. How to play: every machine hides a flag, a code like `FLAG{...}`. Find it, then type `submit` and the flag to score.",
     hints: ["Names that start with a dot are hidden from a plain `ls`.", "`ls -la` shows everything. The note is inside a hidden directory: `cat .config/welcome.txt`."],
     build(fs, flag) {
       fs.put(`${HOME}/README.txt`, "Nothing to see here. Or is there?\n");
