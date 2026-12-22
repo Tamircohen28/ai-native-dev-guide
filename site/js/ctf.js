@@ -10,7 +10,8 @@ const root = document.getElementById("view-ctf");
 const TIERS = { 1: "Easy", 2: "Medium", 3: "Hard" };
 const SITE = "AI-Native Development CTF";
 
-// Progress lives in this browser until the player signs in, then on the server too.
+// Progress lives in this browser until the player signs in, then on the server only: a copy left
+// here would come back after "Delete my data", or go to the next account used in this browser.
 const local = store.get("ctf", null) ?? { seed: crypto.randomUUID(), solves: {}, hints: {} };
 const save = () => store.set("ctf", local);
 save();
@@ -119,8 +120,10 @@ async function submit(c, flag) {
     if (flag !== flagFor(seed(), c.id)) return { ok: false, text: "Not the flag. Keep looking." };
     points = had?.points ?? pointsFor(c, hints);
   }
-  local.solves[c.id] ??= { points, hints };
-  save();
+  if (!me()) {
+    local.solves[c.id] ??= { points, hints };
+    save();
+  }
   if (had) return { ok: true, text: "Correct. You had already solved this one." };
   won(c, points);
   return { ok: true, text: `Correct! +${points} points. You have ${score()}.` };
@@ -144,15 +147,21 @@ async function syncUp(user) {
   let sent = 0;
   for (const c of CHALLENGES) {
     const s = local.solves[c.id];
-    if (!s || user.solves[c.id]) continue;
+    if (!s) continue;
     try {
+      if (user.solves[c.id]) {
+        delete local.solves[c.id];
+        continue;
+      }
       const { points } = await rpc("submit", { p_challenge: c.id, p_flag: flagFor(user.seed, c.id), p_hints: s.hints });
       user.solves[c.id] = { points, hints: s.hints };
+      delete local.solves[c.id];
       sent++;
     } catch {
       break; // tried again at the next visit
     }
   }
+  save();
   if (sent) toast(`${sent} solved ${sent === 1 ? "challenge" : "challenges"} added to your account.`);
 }
 
@@ -318,6 +327,13 @@ export function enter(name, args) {
 
 export function leave() {
   visible = false;
+}
+
+// Part of "Delete my data": the server's copy is gone, so drop this browser's too.
+export function forget() {
+  Object.assign(local, { solves: {}, hints: {} });
+  save();
+  if (visible) attempt(() => open(...where));
 }
 
 let known = null;

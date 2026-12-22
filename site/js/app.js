@@ -56,6 +56,7 @@ function account() {
         if (!confirm("Delete your likes, comments, scores and duels? This cannot be undone.")) return;
         await attempt(async () => {
           await deleteMyData();
+          ctf.forget();
           box.close();
           toast("Your data is deleted.");
         });
