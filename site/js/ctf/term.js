@@ -333,16 +333,23 @@ export function createTerminal({ challenge, boot, submit, hint }) {
     }
   });
 
-  // Many lines pasted at once: run them one by one, as a terminal does.
+  // Many lines pasted at once run as one script, so that loops and here-documents stay whole.
+  // Only a paste that starts a line with one of the game's own commands goes line by line.
   input.addEventListener("paste", async (e) => {
-    const text = e.clipboardData.getData("text");
+    const text = e.clipboardData.getData("text").replace(/\r\n?/g, "\n");
     if (mode !== "shell" || !text.trim().includes("\n")) return;
     e.preventDefault();
-    const lines = (input.value + text.trimEnd()).split(/\r?\n/);
-    for (const [i, l] of lines.entries()) {
-      input.value = l;
+    const whole = (input.value + text).trimEnd();
+    if (whole.includes("<<") || !/^\s*(submit|hint|reset|clear|nano|vi|vim|emacs|code|claude)\b/m.test(whole)) {
+      echo(whole);
+      input.value = "";
+      await command(whole);
+      return draw();
+    }
+    for (const l of whole.split("\n")) {
       if (mode !== "shell") break;
-      if (i < lines.length - 1 || text.endsWith("\n")) await enter();
+      input.value = l;
+      await enter();
     }
   });
 
