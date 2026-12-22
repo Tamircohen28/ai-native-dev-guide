@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, interactive-widget=resizes-content">
+  <!-- style-src needs 'unsafe-inline' for the Mermaid diagrams, which carry their own styles.
+       connect-src names the backend: keep it in step with js/config.js. -->
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; worker-src 'self' blob:; style-src 'self' 'unsafe-inline'; font-src 'self' data: blob:; img-src 'self' data: blob: https://avatars.githubusercontent.com; media-src https://github.com https://objects.githubusercontent.com https://release-assets.githubusercontent.com; connect-src 'self' https://qahsxbmtvjxxyaobghjk.supabase.co https://api.anthropic.com; manifest-src 'self'; base-uri 'none'; form-action 'none'">
+  <title>AI-Native Development: Zero to Hero</title>
+  <meta name="description" content="Learn to build software with coding agents: read the book, watch the chapter videos, and practise on capture-the-flag machines.">
+  <meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#10161d" media="(prefers-color-scheme: dark)">
+  <link rel="icon" href="icon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="css/app.css">
+  <script type="module" src="js/app.js"></script>
+</head>
+<body>
+  <svg width="0" height="0" class="sprite" aria-hidden="true">
+    <symbol id="i-home" viewBox="0 0 24 24"><path d="M3 11 12 3l9 8v10h-6v-6H9v6H3z"/></symbol>
+    <symbol id="i-reels" viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="5"/><path d="M3 8h18M8 3l3 5M14 3l3 5"/><path d="m10 12 5 3-5 3z" fill="currentColor"/></symbol>
+    <symbol id="i-book" viewBox="0 0 24 24"><path d="M12 6c-2-1.6-5-2-9-2v14c4 0 7 .4 9 2 2-1.6 5-2 9-2V4c-4 0-7 .4-9 2zM12 6v14"/></symbol>
+    <symbol id="i-terminal" viewBox="0 0 24 24"><rect x="2" y="4" width="20" height="16" rx="3"/><path d="m6 9 3 3-3 3M12 15h5"/></symbol>
+    <symbol id="i-user" viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4 3.500-7 8-7s8 3 8 7"/></symbol>
+    <symbol id="i-heart" viewBox="0 0 24 24"><path d="M12 20.500 4 12.700A5 5 0 0 1 11.200 5.800L12 6.600l.8-.8A5 5 0 0 1 20 12.700z"/></symbol>
+    <symbol id="i-comment" viewBox="0 0 24 24"><path d="M21 12a8.500 8.500 0 0 1-12.600 7.500L3 21l1.500-5.200A8.500 8.500 0 1 1 21 12z"/></symbol>
+    <symbol id="i-share" viewBox="0 0 24 24"><path d="M21 3 10 14M21 3l-6.500 18-4.500-7-7-4.500z"/></symbol>
+    <symbol id="i-muted" viewBox="0 0 24 24"><path d="M4 9v6h4l5 4V5L8 9zM17 9.500l5 5M22 9.500l-5 5"/></symbol>
+    <symbol id="i-sound" viewBox="0 0 24 24"><path d="M4 9v6h4l5 4V5L8 9zM16.500 9a4 4 0 0 1 0 6M19 6.500a8 8 0 0 1 0 11"/></symbol>
+    <symbol id="i-play" viewBox="0 0 24 24"><path d="M7 4.500v15l12-7.500z" fill="currentColor"/></symbol>
+    <symbol id="i-check" viewBox="0 0 24 24"><path d="m5 12.500 4.500 4.500L19 7"/></symbol>
+    <symbol id="i-chevron" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></symbol>
+    <symbol id="i-back" viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></symbol>
+    <symbol id="i-next" viewBox="0 0 24 24"><path d="m9 5 7 7-7 7"/></symbol>
+    <symbol id="i-close" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18"/></symbol>
+    <symbol id="i-search" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="m16.500 16.500 5 5"/></symbol>
+    <symbol id="i-up" viewBox="0 0 24 24"><path d="m6 15 6-6 6 6"/></symbol>
+    <symbol id="i-down" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></symbol>
+    <symbol id="i-plus" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></symbol>
+    <symbol id="i-minus" viewBox="0 0 24 24"><path d="M5 12h14"/></symbol>
+    <symbol id="i-download" viewBox="0 0 24 24"><path d="M12 4v11M7 11l5 5 5-5M4 20h16"/></symbol>
+    <symbol id="i-trophy" viewBox="0 0 24 24"><path d="M7 4h10v5a5 5 0 0 1-10 0zM7 5H3c0 4 2 5 4.500 5M17 5h4c0 4-2 5-4.500 5M12 14v4M8 21h8M9.500 18h5V21h-5z"/></symbol>
+    <symbol id="i-swords" viewBox="0 0 24 24"><path d="m4 4 11 11M20 4 9 15M13 17l4-4M7 13l4 4M16 16l4 4M8 16l-4 4"/></symbol>
+    <symbol id="i-hint" viewBox="0 0 24 24"><path d="M9 18h6M10 21h4M8.500 15A6 6 0 1 1 15.500 15c-.6.500-.8 1-.8 1.500H9.300c0-.500-.2-1-.8-1.500z"/></symbol>
+  </svg>
+  <div class="app">
+    <header class="brand"><a href="#home">AI-Native</a><button id="account" class="plain" aria-label="Account"><svg class="icon" aria-hidden="true"><use href="#i-user"/></svg></button></header>
+    <main>
+      <section id="view-home" aria-label="Home"><noscript><p class="empty">This page needs JavaScript. You can still <a href="ai-native-development.pdf">read the PDF</a> or <a href="videos.html">watch the videos</a>.</p></noscript></section>
+      <section id="view-reels" aria-label="Reels" hidden></section>
+      <section id="view-book" aria-label="Book" hidden></section>
+      <section id="view-ctf" aria-label="CTFs" hidden></section>
+    </main>
+    <nav class="tabs" aria-label="Main">
+      <a href="#home" data-tab="home"><svg class="icon" aria-hidden="true"><use href="#i-home"/></svg><span>Home</span></a>
+      <a href="#reels" data-tab="reels"><svg class="icon" aria-hidden="true"><use href="#i-reels"/></svg><span>Reels</span></a>
+      <a href="#book" data-tab="book"><svg class="icon" aria-hidden="true"><use href="#i-book"/></svg><span>Book</span></a>
+      <a href="#ctf" data-tab="ctf"><svg class="icon" aria-hidden="true"><use href="#i-terminal"/></svg><span>CTFs</span></a>
+    </nav>
+  </div>
+  <div id="toast" role="status"></div>
+</body>
+</html>

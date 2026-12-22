@@ -5,6 +5,7 @@ For people and agents changing this repository: the chapters, the figures, the c
 | Page | What it covers |
 |------|----------------|
 | [Architecture overview](architecture/overview.md) | What is in the repository, how the parts relate, and the authoring pipeline |
+| [Learning site](architecture/learning-site.md) | The GitHub Pages app: how it is built, its backend, the owner's setup, moderation |
 | [Decisions](decisions/README.md) | Architecture decision records, starting with [ADR-001](decisions/ADR-001-initial-architecture.md) |
 | [Getting started](guides/getting-started.md) | A chapter change, end to end |
 | [Build and release](build-and-release/README.md) | Development workflow, CI, versioning |

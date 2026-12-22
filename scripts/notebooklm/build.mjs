@@ -597,7 +597,7 @@ function rootReadme(rows, id, apps) {
   for (const x of rows) r.push(`| ${x.title} (\`${x.dir}/\`) | ${x.chapters} | ${x.sources} | ${x.pngs} | ${x.words.toLocaleString("en-US")} |`);
   r.push("", "Source files are the Markdown files to upload plus `visual-references.pdf`; images are the PNGs in `media/`; words count the Markdown sources.", "");
   r.push("## Regenerate", "", "```bash", "make notebookLM", "```", "");
-  r.push("It needs Node.js 22.12 or later and runs `npm ci` on first use. See `docs/user/reference/commands.md`.", "");
+  r.push("It needs Node.js 22.13 or later and runs `npm ci` on first use. See `docs/user/reference/commands.md`.", "");
   r.push("## Why the appendices are excluded", "");
   r.push("The appendices (cheat sheet, glossary, templates, sources, learning path) are reference tables and lists: they make poor narration and would crowd the chapters out of a video. Every package links to them online instead:", "");
   for (const a of apps) r.push(`- [${a.title}](${BLOB}book/${a.file})`);

@@ -9,9 +9,10 @@
 "AI-Native Development: Zero to Hero" is a book: a field guide to building software with
 coding agents. It has 29 Markdown chapters, appendices A–E and SVG figures.
 
-The repo is documentation only. There is no runtime. The product is the Markdown under
+The repo is documentation only. The product is the Markdown under
 `book/`; the only code is the scripts that check it, draw its figures and build the optional
-PDF edition (`make pdf`, `scripts/pdf/`).
+PDF edition (`make pdf`, `scripts/pdf/`), and the learning site around it (`site/`, see
+[learning-site.md](docs/engineering/architecture/learning-site.md)).
 
 ## Layout
 
@@ -24,7 +25,8 @@ PDF edition (`make pdf`, `scripts/pdf/`).
 | `book/assets/_src/` | The scripts that generate those figures |
 | `scripts/` | Checks: `check-book.py` and the `check-*.sh` scripts |
 | `scripts/pdf/` | The PDF build: `build.mjs`, `book.css`, `metadata.py` |
-| `site/` | Static pages the Book PDF workflow copies into the GitHub Pages site: `videos.html`, the chapter video player |
+| `site/` | The learning site on GitHub Pages (plain HTML, CSS and JavaScript modules) and `videos.html`, the chapter video player. `site/backend/` is its database schema |
+| `scripts/site/` | `build.mjs` assembles the site into `dist/site`; `test.mjs` tests its machines and scoring |
 | `docs/` | Docs about the repo itself, not book content |
 | `docs/agent-guidelines/` | Detail this file links to |
 | `core/capabilities/platforms.json` | Which coding agents this repo targets and what each can do |
@@ -46,6 +48,8 @@ must hold the same directory names.
 | `make check-doc-standards` | Checks the footer and themed Mermaid in `README.md` and `docs/` |
 | `python3 scripts/check-book.py book/NN-<slug>.md` | Checks the named files only |
 | `make pdf` | Builds `dist/AI-Native Development.pdf`; needs Node.js and `pypdf` |
+| `make site` | Builds the PDF and the learning site into `dist/site` |
+| `make test-site` | Tests the site's simulated machines, challenges and scoring |
 | `make notebookLM` | Builds `notebookLM/` (git-ignored): one NotebookLM package per book section, plus `pdf-split/` (the book PDF split per part and chapter; rejoined in order it equals the full book) |
 
 Work is done when `make agent:check` exits 0 and you have quoted its output. A check that

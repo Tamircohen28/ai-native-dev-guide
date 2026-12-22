@@ -38,7 +38,7 @@ Reading the book needs none of these.
 
 | Target | What it does | Needs |
 |---|---|---|
-| `make pdf` | Builds the whole book as one PDF, `dist/AI-Native Development.pdf`: a cover with the version, commit, license and build time, a clickable table of contents with page numbers, the 34 chapters, page numbers at the bottom of every page, and PDF metadata. The appendices are not printed: the contents lists them as links to their files on GitHub, and every link to an appendix opens it there. In each chapter, external links carry a numbered citation marker, `[n]`, and the Sources section is printed as the matching numbered reference list. It then checks the metadata and that every internal link resolves | Node.js 22.12 or later, Python 3 with `pypdf` |
+| `make pdf` | Builds the whole book as one PDF, `dist/AI-Native Development.pdf`: a cover with the version, commit, license and build time, a clickable table of contents with page numbers, the 34 chapters, page numbers at the bottom of every page, and PDF metadata. The appendices are not printed: the contents lists them as links to their files on GitHub, and every link to an appendix opens it there. In each chapter, external links carry a numbered citation marker, `[n]`, and the Sources section is printed as the matching numbered reference list. It then checks the metadata and that every internal link resolves | Node.js 22.13 or later, Python 3 with `pypdf` |
 | `make clean` | Also removes `dist/`, where the PDF is written | Nothing |
 
 Run `make agent:check` and `make check-book` before every pull request. The first is what CI will run; the second is the only one that proves the diagrams render. `make agent:check` does not include the documentation standard, so run `make lint` as well when you change `README.md` or `docs/`.
@@ -47,7 +47,10 @@ Run `make agent:check` and `make check-book` before every pull request. The firs
 
 | Target | What it does | Needs |
 |---|---|---|
-| `make notebookLM` | Packages the book for NotebookLM, one notebook and one Video Overview per section, in `notebookLM/` at the repository root. It runs `make pdf` first and splits that PDF into `notebookLM/pdf-split/`, one PDF per chapter. `make notebooklm` is the same target | Node.js 22.12 or later, Python 3 with `pypdf` |
+| `make site` | Runs `make pdf`, then builds the [learning site](../../engineering/architecture/learning-site.md) into `dist/site`, the folder GitHub Pages serves | Same as `make pdf` |
+| `make test-site` | Tests the site's simulated machines: shell behaviour, a solution for every challenge, and scoring that matches the database | Node.js 22.13 or later |
+| `make preview-site` | Builds the site without the PDF and the diagrams and serves it at `http://localhost:8000` until you press Ctrl+C | Node.js 22.13 or later, Python 3 |
+| `make notebookLM` | Packages the book for NotebookLM, one notebook and one Video Overview per section, in `notebookLM/` at the repository root. It runs `make pdf` first and splits that PDF into `notebookLM/pdf-split/`, one PDF per chapter. `make notebooklm` is the same target | Node.js 22.13 or later, Python 3 with `pypdf` |
 | `make clean` | Also removes `notebookLM/` | Nothing |
 
 `notebookLM/` is a build output, like `dist/`: it is git-ignored and every run wipes and rebuilds it. Regenerate it after the book changes, then upload a section's files to its notebook. The generator is `scripts/notebooklm/build.mjs`; `make notebookLM` runs `npm ci` first when `node_modules/` is missing and uses the same pinned Mermaid CLI and puppeteer as `make pdf`.
@@ -180,7 +183,7 @@ python3 scripts/pdf/metadata.py --show "dist/AI-Native Development.pdf"
 python3 scripts/pdf/metadata.py --check "dist/AI-Native Development.pdf"
 ```
 
-The [Book PDF workflow](../../../.github/workflows/book-pdf.yml) runs `make pdf` on every push to `main` and publishes the result to GitHub Pages, at <https://tamircohen28.github.io/ai-native-dev-guide/>. On a pull request that touches the book or the PDF tooling it builds the PDF and uploads it as a workflow artifact, without deploying.
+The [Book PDF workflow](../../../.github/workflows/book-pdf.yml) runs `make pdf` on every push to `main`, builds the learning site around it and publishes both to GitHub Pages, at <https://tamircohen28.github.io/ai-native-dev-guide/>. On a pull request that touches the book or the PDF tooling it builds the PDF and uploads it as a workflow artifact, without deploying.
 
 ## scripts/check-doc-standards.sh
 
