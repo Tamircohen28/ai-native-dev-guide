@@ -134,7 +134,7 @@ Every numbered chapter has the same parts, so you can skim to the one you need:
 
 Callouts mean what they say: `Note` adds a detail, `Warning` marks something that can hurt, and `Field note` is an observation from the field data.
 
-Every chapter also has a video explainer and a vertical short, except chapter 22, which has the short only. The list with links is under [Chapter videos](../README.md#chapter-videos) on the repository's front page.
+Every chapter also has a video explainer and a vertical short. The list with links is under [Chapter videos](../README.md#chapter-videos) on the repository's front page.
 
 ## Figures and charts
 

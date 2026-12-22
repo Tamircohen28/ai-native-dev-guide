@@ -6,6 +6,7 @@ All notable changes to this repository are recorded here. The format follows [Ke
 
 ### Added
 
+- The chapter 22 explainer (8:46), so every chapter now has both videos: 68 on the `videos-v1` release. The player page, the README's video table and the book's contents page are updated to match.
 - Chapter video player: `site/videos.html`, published on GitHub Pages as `videos.html`, plays the `videos-v1` release videos in the browser, one player for all 67, with a link to each video and its chapter. It loads each file through `<source type="video/mp4">`, because Safari refuses GitHub's `application/octet-stream` response otherwise, and reloads once at the same position if GitHub's signed download link expires during a pause. The root README's video table links each video to the player as well as to the download.
 - Chapter videos: 67 MP4s, a 16:9 explainer for every chapter except 22 and a vertical short for all 34, attached to the `videos-v1` GitHub release instead of committed. The root README lists them per chapter with running lengths under "Chapter videos", and the book's contents page points there.
 - NotebookLM packages: `make notebookLM` now builds the PDF first and splits it into `notebookLM/pdf-split/`, one folder per part with the part's title page and one PDF per chapter, plus `00-front-matter/` (`scripts/notebooklm/split_pdf.py`). The structure is read from the PDF's outline; the run fails unless the files, joined in order, match the book page for page.
